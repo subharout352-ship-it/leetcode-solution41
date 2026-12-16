@@ -1,0 +1,23 @@
+class Solution(object):
+    def arrayNesting(self, nums):
+        """
+        :type nums: List[int]
+        :rtype: int
+        """
+
+        n = len(nums)
+        visited = [False] * n
+        maximum = 0
+
+        for i in range(n):
+            count = 0
+            current = i
+
+            while not visited[current]:
+                visited[current] = True
+                current = nums[current]
+                count += 1
+
+            maximum = max(maximum, count)
+
+        return maximum
