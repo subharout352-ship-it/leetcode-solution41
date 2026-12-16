@@ -1,0 +1,32 @@
+class Solution(object):
+    def nearestPalindromic(self, n):
+        """
+        :type n: str
+        :rtype: str
+        """
+
+        length = len(n)
+        num = int(n)
+
+        prefix = int(n[:(length + 1) // 2])
+
+        candidates = {
+            10 ** length + 1,
+            10 ** (length - 1) - 1
+        }
+
+        for p in [prefix - 1, prefix, prefix + 1]:
+            s = str(p)
+
+            if length % 2 == 0:
+                palindrome = s + s[::-1]
+            else:
+                palindrome = s + s[-2::-1]
+
+            candidates.add(int(palindrome))
+
+        candidates.discard(num)
+
+        closest = min(candidates, key=lambda x: (abs(x - num), x))
+
+        return str(closest)
